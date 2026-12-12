@@ -9,8 +9,9 @@ const Navbar = ({ isDark, onToggleTheme }) => {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => setIsScrolled(window.scrollY > 30);
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
 
     return () => window.removeEventListener('scroll', handleScroll);
@@ -65,13 +66,17 @@ const Navbar = ({ isDark, onToggleTheme }) => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed left-1/2 z-50 -translate-x-1/2 transition-all duration-300 ease-in-out ${
         isScrolled
-          ? 'bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-sm py-4 dark:bg-slate-950/80 dark:border-white/10'
-          : 'bg-transparent py-6'
+          ? 'top-4 w-[92%] max-w-6xl rounded-full border border-slate-200/80 bg-white/95 py-0 shadow-lg shadow-slate-900/10 backdrop-blur-md dark:border-white/10 dark:bg-[#0d1526]/90 dark:shadow-black/30'
+          : 'top-0 w-full max-w-none bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between ${
+          isScrolled ? 'px-4 py-2.5 lg:px-6' : 'px-6'
+        }`}
+      >
 
         {/* Logo */}
         <a href="#home" aria-label="Md. Ruhul Amin home">
@@ -91,7 +96,11 @@ const Navbar = ({ isDark, onToggleTheme }) => {
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center gap-5 lg:gap-7">
+        <div
+          className={`hidden items-center md:flex ${
+            isScrolled ? 'gap-2 lg:gap-4 xl:gap-6' : 'gap-5 lg:gap-7'
+          }`}
+        >
           {navLinks.map((link, i) => (
             <motion.div
               key={link.name}
@@ -101,7 +110,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             >
               <a
                 href={link.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`${isScrolled ? 'text-xs lg:text-sm' : 'text-sm'} font-medium transition-colors ${
                   activeSection === link.sectionId
                     ? 'text-cyan-600 dark:text-cyan-300'
                     : 'text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-300'
@@ -117,7 +126,11 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             target="_blank"
             rel="noopener noreferrer"
             type="application/pdf"
-            className="rounded-full border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-cyan-500 hover:text-white dark:text-cyan-200"
+            className={`rounded-full border border-cyan-500/40 bg-cyan-500/10 font-semibold text-cyan-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-cyan-500 hover:text-white dark:text-cyan-200 ${
+              isScrolled
+                ? 'px-3 py-1.5 text-xs lg:px-4 lg:py-2 lg:text-sm'
+                : 'px-4 py-2 text-sm'
+            }`}
           >
             View My CV
           </a>
@@ -165,7 +178,11 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/95 border-b border-slate-200 overflow-hidden backdrop-blur-xl dark:bg-slate-950/95 dark:border-white/10"
+            className={`overflow-hidden backdrop-blur-xl md:hidden ${
+              isScrolled
+                ? 'absolute left-0 right-0 top-full mt-2 rounded-2xl border border-slate-200/80 bg-white/95 shadow-lg dark:border-white/10 dark:bg-[#0d1526]/95'
+                : 'border-b border-slate-200 bg-white/95 dark:border-white/10 dark:bg-slate-950/95'
+            }`}
           >
             <div className="flex flex-col p-6 gap-4">
               {navLinks.map((link) => (

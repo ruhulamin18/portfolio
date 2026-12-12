@@ -116,6 +116,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
             href={cvLink}
             target="_blank"
             rel="noopener noreferrer"
+            type="application/pdf"
             className="rounded-full border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-700 transition-all duration-300 hover:-translate-y-0.5 hover:bg-cyan-500 hover:text-white dark:text-cyan-200"
           >
             View My CV
@@ -195,6 +196,7 @@ const Navbar = ({ isDark, onToggleTheme }) => {
                 href={cvLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                type="application/pdf"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="mt-2 inline-flex items-center justify-center rounded-full border border-cyan-500/40 bg-cyan-500/10 px-4 py-2 text-sm font-semibold text-cyan-700 transition-colors hover:bg-cyan-500 hover:text-white dark:text-cyan-200"
               >

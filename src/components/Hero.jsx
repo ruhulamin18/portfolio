@@ -80,6 +80,7 @@ const Hero = () => {
                 href="/Ruhul_Amin_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                type="application/pdf"
                 className="group px-8 py-4 bg-cyan-600 text-white rounded-xl font-medium shadow-lg shadow-cyan-600/20 transition-all hover:bg-cyan-500 hover:-translate-y-1 flex items-center gap-2"
               >
                 View My CV

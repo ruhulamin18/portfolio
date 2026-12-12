@@ -16,7 +16,7 @@ This portfolio is designed to communicate my professional profile clearly and pr
 
 Key information includes:
 
-- Professional introduction and downloadable CV
+- Professional introduction and CV preview in a new tab
 - Technical skills and learning roadmap
 - Academic background and practical experience
 - Professional certifications and certificates
@@ -32,9 +32,9 @@ Key information includes:
 - Light and dark themes with persistent user preference
 - Animated circular theme transition
 - Smooth section animations powered by Framer Motion
-- Project filtering and detailed project modals
+- Category-based project filtering and detailed project modals
 - Education, experience, skills, and certificate sections
-- Downloadable CV
+- CV preview in a new browser tab
 - Working contact form with EmailJS
 - Success and error states for form submissions
 - Floating WhatsApp and Back to Top actions

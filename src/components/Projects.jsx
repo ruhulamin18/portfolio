@@ -22,10 +22,12 @@ const githubProfile = 'https://github.com/ruhulamin18';
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('All');
 
   const projects = [
     {
       title: 'BhumiMitro',
+      filterCategory: 'Civic & Land Tech',
       category: 'FULL STACK / LAND VERIFICATION & GIS',
       status: 'BILINGUAL PROPTECH',
       description:
@@ -39,6 +41,7 @@ const Projects = () => {
     },
     {
       title: 'Dhaka Smart City Corporation',
+      filterCategory: 'Civic & Land Tech',
       category: 'FRONTEND / SMART CITY PLATFORM',
       status: 'BILINGUAL CIVIC TECH',
       description:
@@ -52,6 +55,7 @@ const Projects = () => {
     },
     {
       title: 'Personal Portfolio Website',
+      filterCategory: 'Portfolio & Creative',
       category: 'Frontend Development',
       status: 'Live-ready',
       description:
@@ -66,6 +70,7 @@ const Projects = () => {
 
     {
       title: 'AI GitHub Portfolio Analyzer',
+      filterCategory: 'Developer & Productivity Tools',
       category: 'Full Stack / AI Web Application',
       status: 'Gemini AI powered',
       description:
@@ -79,6 +84,7 @@ const Projects = () => {
     },
     {
       title: 'Alliance Sourcing BD',
+      filterCategory: 'Business Platforms',
       category: 'FULL STACK / CORPORATE & B2B WEB APP',
       status: 'B2B APPAREL SOURCING',
       description:
@@ -93,6 +99,7 @@ const Projects = () => {
 
     {
       title: 'Purabi General Insurance Digital Portal',
+      filterCategory: 'Business Platforms',
       category: 'Frontend / Insurance Platform',
       status: 'Enterprise portal',
       description:
@@ -107,6 +114,7 @@ const Projects = () => {
 
     {
       title: 'GitHub Workspace',
+      filterCategory: 'Developer & Productivity Tools',
       category: 'Full Stack / React Web Application',
       status: 'Mini GitHub client',
       description:
@@ -127,6 +135,7 @@ const Projects = () => {
     },
     {
       title: 'AAA Future-Edge',
+      filterCategory: 'Business Platforms',
       category: 'NEXT.JS 16 / CORPORATE WEB PLATFORM',
       status: 'CORPORATE CONSULTING',
       description:
@@ -141,6 +150,7 @@ const Projects = () => {
 
     {
       title: 'Dhaka Metro Rail 3D Simulation',
+      filterCategory: '3D & Simulation',
       category: '3D Graphics / OpenGL Simulation',
       status: 'MRT Line-6 simulation',
       description:
@@ -155,6 +165,7 @@ const Projects = () => {
 
     {
       title: 'FrameCraft',
+      filterCategory: 'Portfolio & Creative',
       category: 'Frontend / JavaScript Web Application',
       status: 'Photography gallery',
       description:
@@ -169,6 +180,7 @@ const Projects = () => {
     
     {
       title: 'Parking Management System',
+      filterCategory: 'Academic Systems',
       category: 'Software Development',
       status: 'Academic',
       description:
@@ -183,6 +195,7 @@ const Projects = () => {
 
     {
       title: 'Student Management System',
+      filterCategory: 'Academic Systems',
       category: 'Web Application',
       status: 'Academic',
       description:
@@ -197,6 +210,7 @@ const Projects = () => {
 
     {
       title: 'DayList – Smart To-Do App',
+      filterCategory: 'Developer & Productivity Tools',
       category: 'Frontend / React Web Application',
       status: 'Productivity app',
       description:
@@ -210,6 +224,15 @@ const Projects = () => {
     },
 
   ];
+
+  const filterCategories = [
+    'All',
+    ...new Set(projects.map((project) => project.filterCategory)),
+  ];
+  const visibleProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((project) => project.filterCategory === activeCategory);
 
   useEffect(() => {
     if (!selectedProject) return undefined;
@@ -257,14 +280,64 @@ const Projects = () => {
           </p>
         </motion.div>
 
+        <div
+          className="mb-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          {filterCategories.map((category) => {
+            const isActive = activeCategory === category;
+            const projectCount =
+              category === 'All'
+                ? projects.length
+                : projects.filter((project) => project.filterCategory === category)
+                    .length;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                aria-label={`${category}: ${projectCount} project${projectCount === 1 ? '' : 's'}`}
+                onClick={() => setActiveCategory(category)}
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 sm:px-5 sm:text-sm ${
+                  isActive
+                    ? 'border-cyan-600 bg-cyan-600 text-white shadow-sm shadow-cyan-600/20 dark:border-cyan-400 dark:bg-cyan-400 dark:text-slate-950'
+                    : 'border-slate-200 bg-white/80 text-slate-600 hover:border-cyan-400 hover:bg-cyan-50 hover:text-cyan-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200'
+                }`}
+              >
+                {category}
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                    isActive
+                      ? 'bg-white/20 text-white dark:bg-slate-950/15 dark:text-slate-950'
+                      : 'bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300'
+                  }`}
+                >
+                  {projectCount}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {projects.map((project, idx) => (
+          <AnimatePresence mode="popLayout">
+          {visibleProjects.map((project, idx) => (
             <motion.article
               key={project.title}
+              layout
               initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
+              transition={{
+                layout: { duration: 0.3, ease: 'easeInOut' },
+                opacity: { duration: 0.2 },
+                y: { duration: 0.25, delay: idx * 0.04 },
+              }}
               role="group"
               tabIndex={0}
               aria-label={`View details for ${project.title}`}
@@ -378,6 +451,7 @@ const Projects = () => {
               </div>
             </motion.article>
           ))}
+          </AnimatePresence>
         </div>
       </div>
 
